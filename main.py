@@ -58,7 +58,7 @@ def Listagem_Livros():
 
 Listagem_Livros()
 
-def atualização_disponibilidade():
+def atualização_disponibilidade(id_livro):
     try:
         conexao = sqlite3.connect("biblioteca.db")
         cursor = conexao.cursor()
@@ -68,13 +68,41 @@ def atualização_disponibilidade():
             novo_status = "Não"
         else:
             novo_status = "Sim"
-        cursor.execute("UPDATE livros SET disponinel = ? WEERE id = ?", (novo_status, id_livro))
-        conexao.commot()
+        cursor.execute("UPDATE livros SET disponivel = ? WHERE id = ?", (novo_status, id_livro))
+        conexao.commit()
     except Exception as erro:
         print(f"Ocorreu um erro {erro}")
     finally:
         #Sempre fechar a conexão
         if conexao:
             conexao.close()
-    
+
+livro_id = input("Digite o Id do livro que voce degeja atualização: ")
+atualização_disponibilidade(livro_id)
+
+
+def remover_livros(id_livros):
+    try:
+        conexao = sqlite3.connect("biblioteca.db")
+        cursor = conexao.cursor()
+
+        cursor.execute("DELETE FROM livros WHERE id = ?", (id_livros,))
+        #Confirmando as alterações no banco
+        conexao.commit()
+        # Verificando se algum aluno foi realmente deletado
+        if cursor.rowcount > 0:
+            print("livro foi removido com sucesso")
+        else:
+            print("Nenhum livro encontrado com o ID fornecido.")
+    except Exception as erro:
+        #Caso ocorra algum erro no banco
+        print(f"erro ao tentar excluir aluno {erro}")
+    finally:
+        #Sempre fechar a conexão
+        if conexao:
+            conexao.close()
+
+deletar = int(input("Digite o id de livro que deseja deletar: "))
+remover_livros(deletar)
+
 
