@@ -105,4 +105,30 @@ def remover_livros(id_livros):
 deletar = int(input("Digite o id de livro que deseja deletar: "))
 remover_livros(deletar)
 
+cadastro = {}
 
+while True:
+    print("\n1 - Cadastrar")
+    print("2 - Listar")
+    print("3 - Atualizar")
+    print("4 - Remover")
+    print("5 - Sair")
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+        # Coletar dados com input e salvar no dicionário
+        ...
+    elif opcao == "2":
+        # Listar todos usando .items()
+        ...
+    elif opcao == "3":
+        # Atualizar dados do personagem
+        ...
+    elif opcao == "4":
+        # Remover com del
+        ...
+    elif opcao == "5":
+        print("Saindo do sistema.")
+        break
+    else:
+        print("Opção inválida.")
