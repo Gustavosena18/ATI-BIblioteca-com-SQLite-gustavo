@@ -31,9 +31,29 @@ def criar_livro(titulo, autor, ano):
         VALUES (? ,?,?,?)       
         """,
         (titulo, autor, ano, "sim"))
+        conexao.commit()
     except Exception as erro:
         print(f"erro ao tentar criar a tabela {erro}")
     finally:
         #Sempre fechar a conexão
         if conexao:
             conexao.close()
+            
+#criar_livro("Harry", "jk", 2000)
+
+def Listagem_Livros():
+    try:
+        conexao = sqlite3.connect("biblioteca.db")
+        cursor = conexao.cursor()
+        cursor.execute("SELECT*FROM livros")
+        for linha in cursor.fetchall():
+            print(f"ID:{linha[0]}|TITULO:{linha[1]}|AUTOR:{2}|ANO:{3}")
+        print("-"*50)
+    except Exception as erro:
+        print(f"erro ao tentar listar os livros {erro}")
+    finally:
+        #Sempre fechar a conexão
+        if conexao:
+            conexao.close()
+            
+Listagem_Livros()
