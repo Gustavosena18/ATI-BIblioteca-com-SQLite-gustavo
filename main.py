@@ -55,5 +55,26 @@ def Listagem_Livros():
         #Sempre fechar a conexão
         if conexao:
             conexao.close()
-            
+
 Listagem_Livros()
+
+def atualização_disponibilidade():
+    try:
+        conexao = sqlite3.connect("biblioteca.db")
+        cursor = conexao.cursor()
+        cursor.execute("SELECT disponivel FROM livros WHERE id = ?", (id_livro,))
+        resultado = cursor.fetchone() 
+        if resultado [0] == "Sim":
+            novo_status = "Não"
+        else:
+            novo_status = "Sim"
+        cursor.execute("UPDATE livros SET disponinel = ? WEERE id = ?", (novo_status, id_livro))
+        conexao.commot()
+    except Exception as erro:
+        print(f"Ocorreu um erro {erro}")
+    finally:
+        #Sempre fechar a conexão
+        if conexao:
+            conexao.close()
+    
+
